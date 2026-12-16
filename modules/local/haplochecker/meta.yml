@@ -1,0 +1,76 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "haplochecker"
+description: Mitochondrial haplogroup of a sample, and contamination seen in its haplogroups
+keywords:
+  - mitochondria
+  - haplogroup
+  - contamination
+tools:
+  - "haplochecker":
+      description: "Contamination check of mtDNA-Server, based on the mitochondrial phylogeny. Runs Haplogrep 2."
+      homepage: "https://mtdna-server.uibk.ac.at"
+      documentation: "https://github.com/genepi/haplocheck"
+      tool_dev_url: "https://github.com/genepi/haplocheck"
+      doi: "10.1093/nar/gkw247"
+      licence: ["MIT"]
+      identifier: ""
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'41168', labId:'NA12878_20250320', runName:'RUN01' ]
+    - bam:
+        type: file
+        description: chrM alignments. The output files and the sample names in them take its name
+        pattern: "*.bam"
+    - bai:
+        type: file
+        description: Index of the BAM
+        pattern: "*.bai"
+  - fasta:
+      type: file
+      description: FASTA of chrM alone
+      pattern: "*.{fa,fasta}"
+  - fai:
+      type: file
+      description: Index of the FASTA
+      pattern: "*.fai"
+
+output:
+  - contamination:
+      - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.contamination.txt":
+          type: file
+          description: Contamination status, major and minor haplogroups
+          pattern: "*.contamination.txt"
+  - haplogrep:
+      - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.haplogrep.txt":
+          type: file
+          description: "Haplogrep 2 output: haplogroup and the variants that define it"
+          pattern: "*.haplogrep.txt"
+  - hsd:
+      - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.hsd.txt":
+          type: file
+          description: Variants and heteroplasmy the haplogroups are based on
+          pattern: "*.hsd.txt"
+  - versions:
+      - "versions.yml":
+          type: file
+          description: File containing software versions
+          pattern: "versions.yml"
+
+authors:
+  - "@ferlab"
+maintainers:
+  - "@ferlab"

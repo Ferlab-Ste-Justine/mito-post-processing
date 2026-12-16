@@ -1,0 +1,66 @@
+nextflow_process {
+
+    name "Test Process ANNOVAR_TABLEANNOVAR"
+    script "../main.nf"
+    process "ANNOVAR_TABLEANNOVAR"
+
+    tag "modules"
+    tag "modules_"
+    tag "annovar/tableannovar"
+
+    // data-test: an NA12878 control, about 600x on chrM (scripts/make-test-data.sh)
+
+    test("NA12878 chrM variants") {
+
+        when {
+            process {
+                """
+                def vcf = file("\${workDir}/NA12878_LAB.chrM.vcf")
+                vcf.text = file(params.modules_testdata_base_path + '/vcf/NA12878.hard-filtered.vcf.gz', checkIfExists: true)
+                    .withInputStream { stream -> new java.util.zip.GZIPInputStream(stream).text }
+                    .readLines().findAll { line -> line.startsWith('#') || line.startsWith('chrM') }.join('\\n') + '\\n'
+                input[0] = [[id: 'S1', labId: 'NA12878_LAB', runName: 'RUN01'], vcf]
+                input[1] = file(params.modules_testdata_base_path + '/reference/annovar_humandb', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def rows = path(process.out.txt[0][1]).readLines()*.split("\t")
+            def gene = rows[0].findIndexOf { it == "Gene.ensGene" }
+            def change = rows[0].findIndexOf { it == "AAChange.ensGene" }
+            def annotation = { pos -> rows.find { it[1] == pos } }
+            assertAll(
+                // With databases that name the chromosome MT, every variant would be intergenic
+                { assert !rows.any { it.contains("intergenic") } },
+                { assert annotation("8860")[gene] == "ATP6" },
+                { assert annotation("8860")[change].contains("p.T112A") },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                def vcf = file("\${workDir}/NA12878_LAB.chrM.vcf")
+                vcf.text = file(params.modules_testdata_base_path + '/vcf/NA12878.hard-filtered.vcf.gz', checkIfExists: true)
+                    .withInputStream { stream -> new java.util.zip.GZIPInputStream(stream).text }
+                    .readLines().findAll { line -> line.startsWith('#') || line.startsWith('chrM') }.join('\\n') + '\\n'
+                input[0] = [[id: 'S1', labId: 'NA12878_LAB', runName: 'RUN01'], vcf]
+                input[1] = file(params.modules_testdata_base_path + '/reference/annovar_humandb', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out).match()
+        }
+    }
+}

@@ -1,0 +1,73 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "gatk4_depthofcoverage"
+description: Mean depth of a sample and share of its bases above given depths
+keywords:
+  - coverage
+  - depth
+  - gatk4
+  - mitochondria
+tools:
+  - "gatk4":
+      description: "Genome Analysis Toolkit (GATK4)"
+      homepage: "https://gatk.broadinstitute.org/hc/en-us"
+      documentation: "https://gatk.broadinstitute.org/hc/en-us/articles/360041851491"
+      tool_dev_url: "https://github.com/broadinstitute/gatk"
+      doi: "10.1158/1538-7445.AM2017-3590"
+      licence: ["Apache-2.0"]
+      identifier: biotools:gatk
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'41168', labId:'NA12878_20250320', runName:'RUN01' ]
+    - bam:
+        type: file
+        description: chrM alignments
+        pattern: "*.bam"
+    - bai:
+        type: file
+        description: Index of the BAM
+        pattern: "*.bai"
+  - fasta:
+      type: file
+      description: FASTA of chrM alone
+      pattern: "*.{fa,fasta}"
+  - fai:
+      type: file
+      description: Index of the FASTA
+      pattern: "*.fai"
+  - dict:
+      type: file
+      description: Sequence dictionary of the FASTA
+      pattern: "*.dict"
+
+output:
+  - summary:
+      - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.sample_summary":
+          type: file
+          description: Mean depth, depth quartiles and share of bases above each threshold
+          pattern: "*.sample_summary"
+  - statistics:
+      - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.sample_statistics":
+          type: file
+          description: Number of bases at each depth
+          pattern: "*.sample_statistics"
+  - versions:
+      - "versions.yml":
+          type: file
+          description: File containing software versions
+          pattern: "versions.yml"
+
+authors:
+  - "@ferlab"
+maintainers:
+  - "@ferlab"

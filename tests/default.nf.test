@@ -1,0 +1,62 @@
+nextflow_pipeline {
+
+    name "Test pipeline"
+    script "../main.nf"
+    tag "pipeline"
+
+    test("-profile test") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            // stable_path: All files + folders in ${params.outdir}/ with a stable path (including file name)
+            def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}', 'pipeline_info/configs/*'])
+            // The files whose content is the same on every run. Left out: the pictures (IGV picks its
+            // reads at random), the reports (their date) and the MarkDuplicates metrics (their header
+            // has the date and the command line).
+            def stable_content = getAllFilesFromDir(params.outdir, include: [
+                '**/annovar/*', '**/haplochecker/*', '**/eklipse/*.csv', '**/samtools/*', '**/gatk4/*.sample_*'
+            ])
+
+            // The text cells of a sample's report, per sheet
+            def report = { sample ->
+                def zip = new java.util.zip.ZipFile("$outputDir/${sample}/${sample}.chrM.xlsx")
+                def xml = { name -> new groovy.xml.XmlSlurper().parseText(zip.getInputStream(zip.getEntry(name)).text) }
+                def strings = xml("xl/sharedStrings.xml").si.collect { it.text() }
+                return ["Summary", "QC", "SNVs", "eKLIPse"].withIndex(1).collectEntries { sheet, n ->
+                    [sheet, xml("xl/worksheets/sheet${n}.xml").sheetData.row.c.collectEntries { c ->
+                        [c.@r.text(), c.@t.text() == "s" ? strings[c.v.text() as int] : c.v.text()]
+                    }]
+                }
+            }
+            def s1 = report("S1")
+            def s2 = report("S2")
+
+            assertAll(
+                { assert workflow.success },
+                // S1 has a labId, S2 doesn't: its labId is its sample name
+                { assert [s1, s2].collect { it.Summary.B2 } == ["NA12878_LAB", "S2"] },
+                // The one variant NA12878 has for the Summary sheet
+                { assert ["B5", "C5", "D5", "L5"].collect { s1.Summary[it] } == ["16023", "G", "A", "Uncertain_significance"] },
+                { assert !s1.Summary.containsKey("B6") },
+                { assert s1.QC.C18 == "H13a1a1a" },
+                // Only chrM: the VCF also has a chr1 variant
+                { assert s1.SNVs.findAll { cell, _v -> cell ==~ /A\d+/ && cell != "A1" }.values().toSet() == ["chrM"].toSet() },
+                // Both samples are the same data
+                { assert s1.SNVs == s2.SNVs },
+                { assert snapshot(
+                    // pipeline versions.yml file, from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
+                    removeNextflowVersion("$outputDir/pipeline_info/mito-post-processing_software_versions.yml"),
+                    // All stable path name, with a relative path
+                    stable_path,
+                    // All files with stable contents
+                    stable_content
+                ).match() }
+            )
+        }
+    }
+}

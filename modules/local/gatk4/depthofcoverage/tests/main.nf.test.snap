@@ -1,0 +1,116 @@
+{
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.sample_summary:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.sample_statistics:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,ea143191610de4fda30cffc55e1a0c9a"
+                ],
+                "statistics": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.sample_statistics:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.sample_summary:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,ea143191610de4fda30cffc55e1a0c9a"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T19:38:20.435652945",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "24.10.5"
+        }
+    },
+    "NA12878 chrM": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.sample_summary:md5,a3258064fb60fa1d2c3a997017ec74e9"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.sample_statistics:md5,dad6a655f5b71a8e5f15ea0b649d6a1f"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,ea143191610de4fda30cffc55e1a0c9a"
+                ],
+                "statistics": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.sample_statistics:md5,dad6a655f5b71a8e5f15ea0b649d6a1f"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.sample_summary:md5,a3258064fb60fa1d2c3a997017ec74e9"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,ea143191610de4fda30cffc55e1a0c9a"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T19:38:14.134927721",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "24.10.5"
+        }
+    }
+}

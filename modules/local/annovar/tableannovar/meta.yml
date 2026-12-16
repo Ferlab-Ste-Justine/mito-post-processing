@@ -1,0 +1,60 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "annovar_tableannovar"
+description: Annotate the variants of a VCF with ANNOVAR
+keywords:
+  - annotation
+  - vcf
+  - annovar
+  - mitochondria
+tools:
+  - "annovar":
+      description: "Functional annotation of genetic variants"
+      homepage: "https://annovar.openbioinformatics.org"
+      documentation: "https://annovar.openbioinformatics.org/en/latest/user-guide/startup/"
+      tool_dev_url: "https://annovar.openbioinformatics.org"
+      doi: "10.1093/nar/gkq603"
+      licence: ["ANNOVAR user licence, free for non-commercial use, no redistribution"]
+      identifier: biotools:annovar
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'41168', labId:'NA12878_20250320', runName:'RUN01' ]
+    - vcf:
+        type: file
+        description: Variants to annotate
+        pattern: "*.vcf"
+  - db:
+      type: directory
+      description: ANNOVAR database folder (humandb)
+
+output:
+  - vcf:
+      - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*_multianno.vcf":
+          type: file
+          description: The input VCF with the annotations in INFO, one block per ALT allele
+          pattern: "*_multianno.vcf"
+  - txt:
+      - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*_multianno.txt":
+          type: file
+          description: The annotations as a table
+          pattern: "*_multianno.txt"
+  - versions:
+      - "versions.yml":
+          type: file
+          description: File containing software versions
+          pattern: "versions.yml"
+
+authors:
+  - "@ferlab"
+maintainers:
+  - "@ferlab"

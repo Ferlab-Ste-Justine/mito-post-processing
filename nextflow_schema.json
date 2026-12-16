@@ -1,0 +1,317 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/Ferlab-Ste-Justine/mito-post-processing/main/nextflow_schema.json",
+    "title": "Ferlab-Ste-Justine/mito-post-processing pipeline parameters",
+    "description": "Nextflow pipeline dedicated to the post-processing of mitochondrial DNA (chrM) data: variants, deletions, haplogroup, quality control and a per-sample Excel report.",
+    "type": "object",
+    "$defs": {
+        "input_output_options": {
+            "title": "Input/output options",
+            "type": "object",
+            "fa_icon": "fas fa-terminal",
+            "description": "Define where the pipeline should find input data and save output data.",
+            "required": ["input", "outdir"],
+            "properties": {
+                "input": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "schema": "assets/schema_input.json",
+                    "mimetype": "text/csv",
+                    "pattern": "^\\S+\\.csv$",
+                    "description": "Path to comma-separated file containing information about the samples in the experiment.",
+                    "help_text": "One row per sample, with a header row. See the samplesheet section of docs/usage.md.",
+                    "fa_icon": "fas fa-file-csv"
+                },
+                "outdir": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "description": "The output directory where the results will be saved. You have to use absolute paths to storage on Cloud infrastructure.",
+                    "fa_icon": "fas fa-folder-open"
+                },
+                "publish_all": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Also publish the intermediate files: the chrM BAM, the chrM VCF and the duplicate-marked BAM."
+                }
+            }
+        },
+        "reference_options": {
+            "title": "Reference sequence options",
+            "type": "object",
+            "fa_icon": "fas fa-dna",
+            "description": "Reference sequences. docs/reference_data.md tells how to get each file.",
+            "properties": {
+                "reference_fasta": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.(fa|fna|fasta)$",
+                    "description": "FASTA of the genome the CRAMs were aligned to, needed to decode them."
+                },
+                "reference_fasta_fai": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.fai$",
+                    "description": "Index of reference_fasta."
+                },
+                "mito_fasta": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.(fa|fna|fasta)$",
+                    "description": "FASTA of chrM alone.",
+                    "help_text": "The same sequence as in reference_fasta, under the name chrM."
+                },
+                "mito_fasta_fai": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.fai$",
+                    "description": "Index of mito_fasta."
+                },
+                "mito_dict": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.dict$",
+                    "description": "Sequence dictionary of mito_fasta."
+                },
+                "igv_genome": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.(gbk|gb)$",
+                    "description": "GenBank record of chrM, which IGV reads the sequence and the genes from for the report's picture.",
+                    "help_text": "Defaults to the NC_012920.1 record in assets/.",
+                    "default": "${projectDir}/assets/NC_012920.1.gbk"
+                }
+            },
+            "required": ["reference_fasta", "reference_fasta_fai", "mito_fasta", "mito_fasta_fai", "mito_dict"]
+        },
+        "annotation_options": {
+            "title": "Variant annotation options",
+            "type": "object",
+            "fa_icon": "fas fa-tags",
+            "description": "Databases the variants are annotated with. docs/reference_data.md tells how to get each one.",
+            "properties": {
+                "annovar_db": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
+                    "pattern": "^\\S+$",
+                    "description": "ANNOVAR database folder, with the GRCh37_MT ensGene and dbnsfp41c2 databases.",
+                    "help_text": "The databases must name the chromosome M, not MT: with MT, ANNOVAR reports every chrM variant as intergenic."
+                },
+                "mlc_scores": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+$",
+                    "description": "Mitochondrial local constraint (MLC) score of each position: position and score, tab-separated."
+                },
+                "mitomap_disease": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.vcf$",
+                    "description": "MITOMAP disease-associated variants."
+                },
+                "mitomap_polymorphisms": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.vcf$",
+                    "description": "MITOMAP polymorphisms."
+                },
+                "gnomad_mito": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.vcf$",
+                    "description": "gnomAD v3.1 chrM sites."
+                },
+                "clinvar_mito": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.vcf$",
+                    "description": "ClinVar chrM variants."
+                },
+                "inhouse_db_low": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+$",
+                    "description": "In-house variants seen at 1-5% heteroplasmy.",
+                    "help_text": "Tab-separated, without a header: position, REF, ALT and the comma-separated samples that carry it."
+                },
+                "inhouse_db_high": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+$",
+                    "description": "In-house variants seen at 5% heteroplasmy or more.",
+                    "help_text": "Same format as inhouse_db_low."
+                }
+            },
+            "required": [
+                "annovar_db",
+                "mlc_scores",
+                "mitomap_disease",
+                "mitomap_polymorphisms",
+                "gnomad_mito",
+                "clinvar_mito",
+                "inhouse_db_low",
+                "inhouse_db_high"
+            ]
+        },
+        "report_options": {
+            "title": "Report options",
+            "type": "object",
+            "fa_icon": "fas fa-file-excel",
+            "description": "Content of the Excel report.",
+            "properties": {
+                "min_heteroplasmy": {
+                    "type": "number",
+                    "default": 0.01,
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Lowest heteroplasmy of the variants in the SNVs sheet."
+                },
+                "summary_min_heteroplasmy": {
+                    "type": "number",
+                    "default": 0.05,
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Lowest heteroplasmy of the variants in the Summary sheet."
+                },
+                "igv_link_cram_path": {
+                    "type": "string",
+                    "pattern": "^[^']+$",
+                    "description": "Where the report's IGV links find each CRAM.",
+                    "help_text": "{runName} and {sample} are replaced by the sample's own, e.g. /data/{runName}/{sample}/{sample}.cram. The path must be readable from the computer that runs IGV. Without it, the report has no IGV link."
+                }
+            }
+        },
+        "institutional_config_options": {
+            "title": "Institutional config options",
+            "type": "object",
+            "fa_icon": "fas fa-university",
+            "description": "Parameters used to describe centralised config profiles. These should not be edited.",
+            "help_text": "The centralised nf-core configuration profiles use a handful of pipeline parameters to describe themselves. This information is then printed to the Nextflow log when you run a pipeline. You should not need to change these values when you run a pipeline.",
+            "properties": {
+                "custom_config_version": {
+                    "type": "string",
+                    "description": "Git commit id for Institutional configs.",
+                    "default": "master",
+                    "hidden": true,
+                    "fa_icon": "fas fa-users-cog"
+                },
+                "custom_config_base": {
+                    "type": "string",
+                    "description": "Base directory for Institutional configs.",
+                    "default": "https://raw.githubusercontent.com/nf-core/configs/master",
+                    "hidden": true,
+                    "help_text": "If you're running offline, Nextflow will not be able to fetch the institutional config files from the internet. If you don't need them, then this is not a problem. If you do need them, you should download the files from the repo and tell Nextflow where to find them with this parameter.",
+                    "fa_icon": "fas fa-users-cog"
+                },
+                "config_profile_name": {
+                    "type": "string",
+                    "description": "Institutional config name.",
+                    "hidden": true,
+                    "fa_icon": "fas fa-users-cog"
+                },
+                "config_profile_description": {
+                    "type": "string",
+                    "description": "Institutional config description.",
+                    "hidden": true,
+                    "fa_icon": "fas fa-users-cog"
+                },
+                "config_profile_contact": {
+                    "type": "string",
+                    "description": "Institutional config contact information.",
+                    "hidden": true,
+                    "fa_icon": "fas fa-users-cog"
+                },
+                "config_profile_url": {
+                    "type": "string",
+                    "description": "Institutional config URL link.",
+                    "hidden": true,
+                    "fa_icon": "fas fa-users-cog"
+                }
+            }
+        },
+        "generic_options": {
+            "title": "Generic options",
+            "type": "object",
+            "fa_icon": "fas fa-file-import",
+            "description": "Less common options for the pipeline, typically set in a config file.",
+            "help_text": "These options are common to all nf-core pipelines and allow you to customise some of the core preferences for how the pipeline runs.\n\nTypically these options would be set in a Nextflow config file loaded for all pipeline runs, such as `~/.nextflow/config`.",
+            "properties": {
+                "version": {
+                    "type": "boolean",
+                    "description": "Display version and exit.",
+                    "fa_icon": "fas fa-question-circle",
+                    "hidden": true
+                },
+                "publish_dir_mode": {
+                    "type": "string",
+                    "default": "copy",
+                    "description": "Method used to save pipeline results to output directory.",
+                    "help_text": "The Nextflow `publishDir` option specifies which intermediate files should be saved to the output directory. This option tells the pipeline what method should be used to move these files. See [Nextflow docs](https://www.nextflow.io/docs/latest/process.html#publishdir) for details.",
+                    "fa_icon": "fas fa-copy",
+                    "enum": ["symlink", "rellink", "link", "copy", "copyNoFollow", "move"],
+                    "hidden": true
+                },
+                "monochrome_logs": {
+                    "type": "boolean",
+                    "description": "Do not use coloured log outputs.",
+                    "fa_icon": "fas fa-palette",
+                    "hidden": true
+                },
+                "validate_params": {
+                    "type": "boolean",
+                    "description": "Boolean whether to validate parameters against the schema at runtime",
+                    "default": true,
+                    "fa_icon": "fas fa-check-square",
+                    "hidden": true
+                },
+                "pipelines_testdata_base_path": {
+                    "type": "string",
+                    "fa_icon": "far fa-check-circle",
+                    "description": "Base URL or local path to location of pipeline test dataset files",
+                    "default": "data-test",
+                    "hidden": true
+                },
+                "trace_report_suffix": {
+                    "type": "string",
+                    "fa_icon": "far calendar",
+                    "description": "Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss.",
+                    "hidden": true
+                }
+            }
+        }
+    },
+    "allOf": [
+        {
+            "$ref": "#/$defs/input_output_options"
+        },
+        {
+            "$ref": "#/$defs/reference_options"
+        },
+        {
+            "$ref": "#/$defs/annotation_options"
+        },
+        {
+            "$ref": "#/$defs/report_options"
+        },
+        {
+            "$ref": "#/$defs/institutional_config_options"
+        },
+        {
+            "$ref": "#/$defs/generic_options"
+        }
+    ]
+}

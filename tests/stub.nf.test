@@ -1,0 +1,88 @@
+nextflow_pipeline {
+
+    name "Test pipeline (stub)"
+    script "../main.nf"
+    tag "pipeline"
+    tag "stub"
+
+    // These tests run the pipeline with -stub: each process runs its stub: block instead of the real
+    // tool. They check how the processes are wired, and the checks made before any of them runs.
+    // data-test/ must be present: the samplesheet validation reads it.
+
+    options "-stub"
+
+    test("every process runs once per sample") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            def tasksPerProcess = workflow.trace.tasks().collect { it.name.replaceAll(/ \(.*\)$/, '').tokenize(':')[-1] }.countBy { it }
+            assertAll(
+                { assert workflow.success },
+                { assert tasksPerProcess == [
+                    SAMTOOLS_VIEW: 2, SAMTOOLS_FLAGSTAT: 2, GATK4_DEPTHOFCOVERAGE: 2, GATK4_MARKDUPLICATES: 2,
+                    HAPLOCHECKER: 2, EKLIPSE: 2, IGV_SNAPSHOT: 2, BCFTOOLS_VIEW: 2, ANNOVAR_TABLEANNOVAR: 2,
+                    MITO_REPORT: 2
+                ] },
+                { assert snapshot(
+                    removeNextflowVersion("$outputDir/pipeline_info/mito-post-processing_software_versions.yml"),
+                    getAllFilesFromDir(params.outdir, relative: true, includeDir: false, ignore: ['pipeline_info/**'])
+                ).match() }
+            )
+        }
+    }
+
+    test("--publish_all adds the intermediate files") {
+
+        when {
+            params {
+                outdir      = "$outputDir"
+                publish_all = true
+            }
+        }
+
+        then {
+            def published = getAllFilesFromDir(params.outdir, relative: true, includeDir: false, ignore: ['pipeline_info/**']).collect { it.toString() }
+            assertAll(
+                { assert workflow.success },
+                { assert published.containsAll(["S1/samtools/NA12878_LAB.bam", "S1/samtools/NA12878_LAB.bam.bai", "S1/bcftools/NA12878_LAB.chrM.vcf", "S1/S1.chrM.xlsx"]) }
+            )
+        }
+    }
+
+    test("a sample listed twice stops the run") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+                input  = "${projectDir}/tests/data/samplesheet_duplicate.csv"
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert workflow.trace.tasks().size() == 0
+            assert (workflow.stdout + workflow.stderr).any { it.contains("Detected duplicate entries: [sample:S1]") }
+        }
+    }
+
+    test("a missing reference file stops the run") {
+
+        when {
+            params {
+                outdir     = "$outputDir"
+                mlc_scores = null
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert workflow.trace.tasks().size() == 0
+            assert (workflow.stdout + workflow.stderr).any { it.contains("mlc_scores") }
+        }
+    }
+}

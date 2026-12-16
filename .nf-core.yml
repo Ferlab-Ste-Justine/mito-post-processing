@@ -1,0 +1,74 @@
+repository_type: pipeline
+
+nf_core_version: 4.1.0
+
+lint:
+  actions_ci: false
+  files_exist:
+    - assets/email_template.html
+    - assets/email_template.txt
+    - assets/multiqc_config.yml # No MultiQC in this pipeline
+    - assets/nf-core-mito-post-processing_logo_light.png
+    - assets/sendmail_template.txt
+    - CODE_OF_CONDUCT.md
+    - conf/igenomes.config
+    - conf/igenomes_ignored.config
+    - docs/images/nf-core-mito-post-processing_logo_light.png
+    - docs/images/nf-core-mito-post-processing_logo_dark.png
+    - .github/.dockstore.yml
+    - .github/ISSUE_TEMPLATE/config.yml
+    - .github/workflows/awstest.yml
+    - .github/workflows/awsfulltest.yml
+    - .github/workflows/branch.yml
+    - .github/workflows/linting_comment.yml
+    - .github/workflows/pr-comment.yml # No PR comment bot in this repo
+    - ro-crate-metadata.json
+    - docs/CONTRIBUTING.md # Kept at .github/CONTRIBUTING.md, like the fleet's other pipelines
+  files_unchanged:
+    - docs/README.md
+    - .github/CONTRIBUTING.md
+    - .github/ISSUE_TEMPLATE/bug_report.yml
+    - .github/PULL_REQUEST_TEMPLATE.md
+    - .github/workflows/linting.yml # Same file as the fleet's other pipelines
+    - .prettierignore
+    - LICENSE
+  multiqc_config: false
+  nextflow_config:
+    - manifest.name
+    - manifest.homePage
+    - validation.help.beforeText
+    - validation.help.afterText
+    - validation.summary.beforeText
+    - validation.summary.afterText
+    # The nf-core/configs includeConfig lines are deliberately commented out in nextflow.config
+    # (see the comment there), so no remote config is ever loaded.
+    - custom_config
+    - config_defaults:
+        - params.igv_genome # lint compares ${projectDir} as text with its value
+  pipeline_name_conventions: false # nf-core names are lowercase letters only
+  readme:
+    - nextflow_badge
+    - nfcore_template_badge # Not a published nf-core pipeline
+
+template:
+  org: Ferlab-Ste-Justine
+  name: mito-post-processing
+  description: Nextflow pipeline dedicated to the post-processing of mitochondrial DNA (chrM) data
+  author: "Julien Tremblay"
+  version: 1.0.0dev
+  force: true
+  outdir: .
+  skip_features:
+    - igenomes
+    - github_badges
+    - gitpod
+    - codespaces
+    - multiqc
+    - fastqc
+    - email
+    - adaptivecard
+    - slackreport
+    - seqera_platform
+    - rocrate
+    - vscode
+  is_nfcore: false

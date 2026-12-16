@@ -1,0 +1,116 @@
+{
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.GRCh37_MT_multianno.vcf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.GRCh37_MT_multianno.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,6fee46f325e525f8ecbb5c7c15e77683"
+                ],
+                "txt": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.GRCh37_MT_multianno.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "vcf": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.GRCh37_MT_multianno.vcf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6fee46f325e525f8ecbb5c7c15e77683"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T19:35:05.583901544",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "24.10.5"
+        }
+    },
+    "NA12878 chrM variants": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.GRCh37_MT_multianno.vcf:md5,c90be083cee04a435d73f4aae765382a"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.GRCh37_MT_multianno.txt:md5,398ef7fbefd52885cc630f12d8679783"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,6fee46f325e525f8ecbb5c7c15e77683"
+                ],
+                "txt": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.GRCh37_MT_multianno.txt:md5,398ef7fbefd52885cc630f12d8679783"
+                    ]
+                ],
+                "vcf": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878_LAB.GRCh37_MT_multianno.vcf:md5,c90be083cee04a435d73f4aae765382a"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6fee46f325e525f8ecbb5c7c15e77683"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T19:35:00.498515459",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "24.10.5"
+        }
+    }
+}

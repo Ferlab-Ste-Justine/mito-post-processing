@@ -1,0 +1,115 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "mito_report"
+description: "Excel report of a sample: reportable variants, quality control, all variants, deletions and IGV picture"
+keywords:
+  - mitochondria
+  - report
+  - xlsx
+tools:
+  - "mito_report.py":
+      description: "Script of this pipeline (bin/), written with XlsxWriter"
+      homepage: "https://github.com/Ferlab-Ste-Justine/mito-post-processing"
+      documentation: "https://github.com/Ferlab-Ste-Justine/mito-post-processing/blob/main/docs/output.md"
+      tool_dev_url: "https://github.com/Ferlab-Ste-Justine/mito-post-processing"
+      licence: ["Apache-2.0"]
+      identifier: ""
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'41168', labId:'NA12878_20250320', runName:'RUN01' ]
+    - flagstat:
+        type: file
+        description: samtools flagstat output
+        pattern: "*.flagstat"
+    - coverage:
+        type: file
+        description: GATK DepthOfCoverage sample summary
+        pattern: "*.sample_summary"
+    - duplicates:
+        type: file
+        description: GATK MarkDuplicates metrics
+        pattern: "*.metrics"
+    - contamination:
+        type: file
+        description: haplochecker contamination table
+        pattern: "*.contamination.txt"
+    - haplogrep:
+        type: file
+        description: haplochecker haplogroup table
+        pattern: "*.haplogrep.txt"
+    - hsd:
+        type: file
+        description: haplochecker variant table
+        pattern: "*.hsd.txt"
+    - variants:
+        type: file
+        description: chrM variants annotated by ANNOVAR
+        pattern: "*.vcf"
+    - deletions:
+        type: file
+        description: eKLIPse deletion table
+        pattern: "*.csv"
+    - genes:
+        type: file
+        description: eKLIPse gene table
+        pattern: "*.csv"
+    - deletions_plot:
+        type: file
+        description: eKLIPse Circos plot
+        pattern: "*.png"
+    - igv_snapshot:
+        type: file
+        description: IGV picture
+        pattern: "*.png"
+  - mlc_scores:
+      type: file
+      description: MLC score of each chrM position, tab-separated
+      pattern: "*.txt"
+  - mitomap_disease:
+      type: file
+      description: MITOMAP disease-associated variants
+      pattern: "*.vcf"
+  - mitomap_polymorphisms:
+      type: file
+      description: MITOMAP polymorphisms
+      pattern: "*.vcf"
+  - gnomad_mito:
+      type: file
+      description: gnomAD v3.1 chrM sites
+      pattern: "*.vcf"
+  - clinvar_mito:
+      type: file
+      description: ClinVar chrM variants
+      pattern: "*.vcf"
+  - inhouse_db_low:
+      type: file
+      description: "In-house variants at 1-5% heteroplasmy: position, REF, ALT, comma-separated carriers"
+      pattern: "*.txt"
+  - inhouse_db_high:
+      type: file
+      description: In-house variants at 5% heteroplasmy or more, same format
+      pattern: "*.txt"
+
+output:
+  - xlsx:
+      - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.xlsx":
+          type: file
+          description: The report
+          pattern: "*.xlsx"
+  - versions:
+      - "versions.yml":
+          type: file
+          description: File containing software versions
+          pattern: "versions.yml"
+
+authors:
+  - "@ferlab"
+maintainers:
+  - "@ferlab"

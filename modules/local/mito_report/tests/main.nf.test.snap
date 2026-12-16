@@ -1,0 +1,51 @@
+{
+    "report content": {
+        "content": [
+            [
+                "versions.yml:md5,7ae1259c98aaa1d76f60b59af267d2dc"
+            ]
+        ],
+        "timestamp": "2026-12-15T19:38:54.487642263",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "24.10.5"
+        }
+    },
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "LAB1",
+                            "runName": "RUN01"
+                        },
+                        "S1.chrM.xlsx:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,7ae1259c98aaa1d76f60b59af267d2dc"
+                ],
+                "versions": [
+                    "versions.yml:md5,7ae1259c98aaa1d76f60b59af267d2dc"
+                ],
+                "xlsx": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "LAB1",
+                            "runName": "RUN01"
+                        },
+                        "S1.chrM.xlsx:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T19:39:04.378807985",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "24.10.5"
+        }
+    }
+}
