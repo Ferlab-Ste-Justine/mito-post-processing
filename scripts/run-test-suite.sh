@@ -20,8 +20,8 @@
 # quadrupling this script's runtime. Step 3 only smoke-checks the floor.
 #
 # Note on dependencies: the dry-run and lint steps need nothing but the tools
-# themselves, but the nf-test suite runs Docker containers, two of them from
-# private images (docker login ghcr.io first), and needs the test dataset in
+# themselves, but the nf-test suite runs Docker containers, one of them from
+# a private image (docker login first), and needs the test dataset in
 # data-test/ (see CLAUDE.md's "Test dataset" section).
 #
 # Usage: scripts/run-test-suite.sh

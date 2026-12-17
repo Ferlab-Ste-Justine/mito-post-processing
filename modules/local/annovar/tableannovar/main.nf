@@ -2,8 +2,8 @@ process ANNOVAR_TABLEANNOVAR {
     tag "$meta.id"
     label 'process_single'
 
-    // Private image: ANNOVAR's licence doesn't allow redistribution. Log in to ghcr.io to pull it.
-    container 'ghcr.io/ferlab-ste-justine/annovar:2025Mar02'
+    // Private image: ANNOVAR's licence doesn't allow redistribution. Log in to Docker Hub to pull it.
+    container 'docker.io/ferlabcrsj/annovar:2025Mar02'
 
     input:
     tuple val(meta), path(vcf)

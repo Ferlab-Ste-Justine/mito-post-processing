@@ -6,7 +6,7 @@
 # The databases folder holds the files docs/reference_data.md describes, under the names used below.
 # Needs samtools, bgzip and tabix. The dataset has no patient data and no trace of where the control
 # was sequenced: sample names, read groups, program lines and flow cell IDs are replaced, and the
-# in-house databases are made up. Upload it to the S3 path in .github/actions/copy-test-data.
+# in-house databases are made up. upload-test-data.sh copies it to S3.
 set -euo pipefail
 
 bam=$1

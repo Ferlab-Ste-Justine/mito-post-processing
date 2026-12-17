@@ -40,6 +40,7 @@ bin/mito_report.py                 writes the report
 conf/modules.config                options, file names and published files of every process
 assets/NC_012920.1.gbk             chrM GenBank record for IGV
 scripts/make-test-data.sh          builds data-test/
+scripts/upload-test-data.sh        copies data-test/ to S3
 scripts/run-test-suite.sh          every local check
 ```
 
@@ -56,7 +57,7 @@ scripts/run-test-suite.sh          every local check
 
 ## Private content
 
-- The ANNOVAR image (`ghcr.io/ferlab-ste-justine/annovar`) and its scripts can't be redistributed: never commit them or copy them to a public place.
+- The ANNOVAR image (`docker.io/ferlabcrsj/annovar`) and its scripts can't be redistributed: never commit them or copy them to a public place.
 - Never commit patient data, the real in-house databases or the names of real samples. The test data comes from the NA12878 control, with made-up in-house databases.
 
 ## Conventions
@@ -76,7 +77,7 @@ The tests read `data-test/` in the launch folder (18 MB, not in git). It is stor
 ### Commands
 
 ```bash
-docker login ghcr.io                                         # once, for the two private images
+docker login                                                 # once, for the private ANNOVAR image
 nextflow run . -profile test,docker --outdir results         # full test, about 4 minutes
 nextflow run . -profile test,docker -stub --outdir results   # wiring only
 nf-test test modules/local/mito_report --profile test,docker # one module

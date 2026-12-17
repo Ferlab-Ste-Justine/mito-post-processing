@@ -104,14 +104,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      # The ANNOVAR and IGV images are private packages of the organization: each must give this
-      # repository read access (package settings > Manage Actions access).
-      - name: Log in to the GitHub Container Registry
+      # The ANNOVAR image is private. This repository is public: use a read-only token here, never the
+      # one that publishes the images.
+      - name: Log in to Docker Hub
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          username: ${{ secrets.FERLAB_DOCKER_HUB_READ_USER }}
+          password: ${{ secrets.FERLAB_DOCKER_HUB_READ_TOKEN }}
 
       - name: Copy test data from S3
         uses: ./.github/actions/copy-test-data

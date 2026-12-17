@@ -4,7 +4,7 @@ process IGV_SNAPSHOT {
 
     // CQGC's image (IGV and xvfb). Its java is only executable by root: the docker profile runs
     // this process as root, and clears the image's entrypoint (see nextflow.config).
-    container 'ghcr.io/ferlab-ste-justine/lucigvsnapshot:2.10.0'
+    container 'docker.io/ferlabcrsj/lucigvsnapshot:2.10.0'
 
     input:
     tuple val(meta), path(bam), path(bai)

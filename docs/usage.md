@@ -69,15 +69,10 @@ Pass the parameters on the command line or with `-params-file`. Keep `-c` for th
 
 ## Container images
 
-Two images are private packages of the `Ferlab-Ste-Justine` organization on the GitHub Container Registry:
-
-- `annovar`, because ANNOVAR's licence doesn't allow redistribution;
-- `lucigvsnapshot`, the CQGC's IGV image.
-
-Log in once on the machine that pulls them, with a GitHub token that has the `read:packages` scope:
+One image is private, `ferlabcrsj/annovar` on Docker Hub, because ANNOVAR's licence doesn't allow redistribution. Log in once on the machine that pulls it, with a Docker Hub account that can read it:
 
 ```bash
-docker login ghcr.io
+docker login
 ```
 
 eKLIPse's and IGV's images only work as root: eKLIPse's has one of its programs under `/root`, and IGV's `java` can't be run by other users. The `docker` profile runs these two processes as root, and the files they write are then given back to the user who runs the pipeline. With Singularity or Apptainer, which run as the user, these two processes are expected to fail until the images are fixed.

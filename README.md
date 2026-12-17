@@ -39,7 +39,7 @@ nextflow -c application.config run Ferlab-Ste-Justine/mito-post-processing \
 For more details, see:
 
 - [docs/pipeline_summary.md](docs/pipeline_summary.md) for what the pipeline does and why, in simple terms
-- [docs/usage.md](docs/usage.md) for the samplesheet, the parameters and the access to the private images
+- [docs/usage.md](docs/usage.md) for the samplesheet, the parameters and the access to the private image
 - [docs/reference_data.md](docs/reference_data.md) for the reference files and how to get them
 - [docs/output.md](docs/output.md) for the report and the other output files
 
