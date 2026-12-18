@@ -6,6 +6,8 @@ data/
 !subworkflows/local/**/tests/data/
 !/tests/data/
 results/
+# scripts/run-smoke-tests.sh
+results_*/
 .DS_Store
 testing/
 testing*

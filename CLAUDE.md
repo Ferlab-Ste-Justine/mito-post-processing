@@ -42,6 +42,7 @@ assets/NC_012920.1.gbk             chrM GenBank record for IGV
 scripts/make-test-data.sh          builds data-test/
 scripts/upload-test-data.sh        copies data-test/ to S3
 scripts/run-test-suite.sh          every local check
+scripts/run-smoke-tests.sh         full runs to look at, each in its own results_* folder
 ```
 
 ## Things that are easy to break
@@ -82,6 +83,7 @@ nextflow run . -profile test,docker --outdir results         # full test, about 
 nextflow run . -profile test,docker -stub --outdir results   # wiring only
 nf-test test modules/local/mito_report --profile test,docker # one module
 scripts/run-test-suite.sh                                    # everything, before a push
+scripts/run-smoke-tests.sh                                   # 3 full runs, results to look at
 ```
 
 nf-test scans the whole project folder: files it can't read, such as root-owned ones in `work/`, stop it.

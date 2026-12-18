@@ -36,7 +36,7 @@
                     "samtools": 1.25
                 },
                 "Workflow": {
-                    "Ferlab-Ste-Justine/mito-post-processing": "v1.0.0dev"
+                    "Ferlab-Ste-Justine/mito-post-processing": "v0.1.0"
                 }
             },
             [
