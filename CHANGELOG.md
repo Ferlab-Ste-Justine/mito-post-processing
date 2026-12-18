@@ -12,3 +12,4 @@ First version: a Nextflow port of the CQGC scripts behind the _hyperexomeV2-mito
 - At a site with several ALT alleles, each allele has its own ANNOVAR annotation. The scripts gave all of them the annotation of the last one.
 - The annotation files, the heteroplasmy cutoffs and the path behind the IGV links are parameters.
 - IGV reads its reference from the pipeline instead of downloading it.
+- IGV runs in a new image with the same IGV version (2.10.0), built from the official release: it no longer needs root.

@@ -48,7 +48,7 @@ scripts/run-test-suite.sh          every local check
 
 - **IDs.** `meta.id` is the samplesheet's `sample`, unique, used for the output folder and the report's name. `meta.labId` is shown in the report and names the other files. Two samples can share a `labId`.
 - **The BAM's name.** haplochecker and IGV show it, and eKLIPse's tables are looked up by `labId` in the report. `ext.prefix` must stay `meta.labId` for these processes.
-- **Root.** eKLIPse's and IGV's images only work as root, so the `docker` profile sets `containerOptions = '-u 0:0'` for both. Their scripts give the files back to the work folder's owner with a `trap`.
+- **Root.** eKLIPse's image only works as root, so the `docker` profile sets `containerOptions = '-u 0:0'` for it. Its script gives the files back to the work folder's owner with a `trap`.
 - **IGV never fails.** On an error it waits forever on a dialog, so `IGV_SNAPSHOT` has a short `time`. Its default genome must be a local file: without it, IGV tries to download one.
 - **eKLIPse's options.** `--nocolor` must be the last one, and `-tmp` and `-out` must differ, because it deletes its `-tmp` folder.
 - **Chromosome name in ANNOVAR.** The databases must use `M`. With `MT`, every variant comes out intergenic, without an error. See `docs/reference_data.md`.

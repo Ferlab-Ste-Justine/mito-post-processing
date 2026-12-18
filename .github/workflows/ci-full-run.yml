@@ -54,8 +54,8 @@ jobs:
       - name: Log in to Docker Hub
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with:
-          username: ${{ secrets.FERLAB_DOCKER_HUB_READ_USER }}
-          password: ${{ secrets.FERLAB_DOCKER_HUB_READ_TOKEN }}
+          username: ${{ secrets.FERLAB_DOCKER_HUB_RO_USER }}
+          password: ${{ secrets.FERLAB_DOCKER_HUB_RO_TOKEN }}
 
       - name: Copy test data from S3
         uses: ./.github/actions/copy-test-data

@@ -2,8 +2,8 @@ process IGV_SNAPSHOT {
     tag "$meta.id"
     label 'process_single'
 
-    // CQGC's image (IGV and xvfb). Its java is only executable by root: the docker profile runs
-    // this process as root, and clears the image's entrypoint (see nextflow.config).
+    // IGV 2.10.0, the CQGC's version, and a virtual display (Xvfb). Built in
+    // Ferlab-Ste-Justine/nextflow-docker-images from the official release.
     container 'docker.io/ferlabcrsj/lucigvsnapshot:2.10.0'
 
     input:
@@ -23,9 +23,6 @@ process IGV_SNAPSHOT {
     // IGV loads its default genome before it runs the batch file. Without a local one it downloads
     // it, and with no network it waits forever on an error dialog.
     """
-    # When run as root, give the files back to the owner of the work folder
-    trap 'chown -hR --reference=. . 2> /dev/null || true' EXIT
-
     export HOME="\$PWD/home"
     export _JAVA_OPTIONS="-Duser.home=\$HOME"
     mkdir -p "\$HOME/igv" "\$HOME/.igv"
@@ -42,7 +39,8 @@ process IGV_SNAPSHOT {
     exit
     END_BATCH
 
-    make_IGV_snapshots.py igv_batch.txt
+    # Same display as the CQGC's script
+    xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x8" igv.sh -b igv_batch.txt
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":

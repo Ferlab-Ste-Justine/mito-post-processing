@@ -75,7 +75,7 @@ One image is private, `ferlabcrsj/annovar` on Docker Hub, because ANNOVAR's lice
 docker login
 ```
 
-eKLIPse's and IGV's images only work as root: eKLIPse's has one of its programs under `/root`, and IGV's `java` can't be run by other users. The `docker` profile runs these two processes as root, and the files they write are then given back to the user who runs the pipeline. With Singularity or Apptainer, which run as the user, these two processes are expected to fail until the images are fixed.
+eKLIPse's image only works as root, because one of its programs is under `/root`. The `docker` profile runs this process as root, and the files it writes are then given back to the user who runs the pipeline. With Singularity or Apptainer, which run as the user, this process is expected to fail until the image is fixed.
 
 ## Core Nextflow arguments
 
