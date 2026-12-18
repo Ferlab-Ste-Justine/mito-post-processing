@@ -1,0 +1,79 @@
+{
+    "every process runs once per sample": {
+        "content": [
+            {
+                "ANNOVAR_TABLEANNOVAR": {
+                    "annovar": "2025-03-02"
+                },
+                "BCFTOOLS_VIEW": {
+                    "bcftools": 1.25
+                },
+                "EKLIPSE": {
+                    "eklipse": 1.8
+                },
+                "GATK4_DEPTHOFCOVERAGE": {
+                    "gatk4": "4.5.0.0"
+                },
+                "GATK4_MARKDUPLICATES": {
+                    "gatk4": "4.5.0.0",
+                    "samtools": 1.13
+                },
+                "HAPLOCHECKER": {
+                    "haplogrep": "2.1.2",
+                    "mtdnaserver": 1.2
+                },
+                "IGV_SNAPSHOT": {
+                    "igv": "2.10.0"
+                },
+                "MITO_REPORT": {
+                    "python": "3.13.0",
+                    "xlsxwriter": "3.2.0"
+                },
+                "SAMTOOLS_FLAGSTAT": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_VIEW": {
+                    "samtools": 1.25
+                },
+                "Workflow": {
+                    "Ferlab-Ste-Justine/mito-post-processing": "v0.1.0"
+                }
+            },
+            [
+                "S1/S1.chrM.xlsx",
+                "S1/annovar/NA12878_LAB.GRCh37_MT_multianno.txt",
+                "S1/annovar/NA12878_LAB.GRCh37_MT_multianno.vcf",
+                "S1/eklipse/eKLIPse_NA12878_LAB.png",
+                "S1/eklipse/eKLIPse_deletions.csv",
+                "S1/eklipse/eKLIPse_genes.csv",
+                "S1/gatk4/NA12878_LAB.markdup.bam.metrics",
+                "S1/gatk4/NA12878_LAB.sample_statistics",
+                "S1/gatk4/NA12878_LAB.sample_summary",
+                "S1/haplochecker/NA12878_LAB.contamination.txt",
+                "S1/haplochecker/NA12878_LAB.haplogrep.txt",
+                "S1/haplochecker/NA12878_LAB.hsd.txt",
+                "S1/igv/NA12878_LAB.png",
+                "S1/samtools/NA12878_LAB.flagstat",
+                "S2/S2.chrM.xlsx",
+                "S2/annovar/S2.GRCh37_MT_multianno.txt",
+                "S2/annovar/S2.GRCh37_MT_multianno.vcf",
+                "S2/eklipse/eKLIPse_S2.png",
+                "S2/eklipse/eKLIPse_deletions.csv",
+                "S2/eklipse/eKLIPse_genes.csv",
+                "S2/gatk4/S2.markdup.bam.metrics",
+                "S2/gatk4/S2.sample_statistics",
+                "S2/gatk4/S2.sample_summary",
+                "S2/haplochecker/S2.contamination.txt",
+                "S2/haplochecker/S2.haplogrep.txt",
+                "S2/haplochecker/S2.hsd.txt",
+                "S2/igv/S2.png",
+                "S2/samtools/S2.flagstat"
+            ]
+        ],
+        "timestamp": "2026-12-15T19:44:51.031595394",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "24.10.5"
+        }
+    }
+}

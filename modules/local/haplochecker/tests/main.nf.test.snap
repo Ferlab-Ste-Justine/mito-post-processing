@@ -1,0 +1,156 @@
+{
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878.chrM.contamination.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878.chrM.haplogrep.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878.chrM.hsd.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,d479f37d32717a085a2a2169a1668c7b"
+                ],
+                "contamination": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878.chrM.contamination.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "haplogrep": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878.chrM.haplogrep.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "hsd": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878.chrM.hsd.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d479f37d32717a085a2a2169a1668c7b"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T19:38:33.744586342",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "24.10.5"
+        }
+    },
+    "NA12878 chrM: haplogroup H13a1a1a, no contamination": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878.chrM.contamination.txt:md5,6a973e7293514d2f68c9097148642acf"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878.chrM.haplogrep.txt:md5,6e63cdddb234097feb0d8ee98bbbb12e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878.chrM.hsd.txt:md5,58aeed5c5052e4624ff1b3d48100a8ec"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,d479f37d32717a085a2a2169a1668c7b"
+                ],
+                "contamination": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878.chrM.contamination.txt:md5,6a973e7293514d2f68c9097148642acf"
+                    ]
+                ],
+                "haplogrep": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878.chrM.haplogrep.txt:md5,6e63cdddb234097feb0d8ee98bbbb12e"
+                    ]
+                ],
+                "hsd": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "NA12878.chrM.hsd.txt:md5,58aeed5c5052e4624ff1b3d48100a8ec"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d479f37d32717a085a2a2169a1668c7b"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T19:38:28.75408307",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "24.10.5"
+        }
+    }
+}

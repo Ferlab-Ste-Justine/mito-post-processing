@@ -1,0 +1,2 @@
+SampleID	Contamination	MajorHG	MajorLevel	MajorSNPs	MajorHGvariants	MinorHG	MinorLevel	MinorSNPs	MinorHGvariants	VerifyScore	meanCovVar	HG_Distance
+LAB1.bam	None	H13a1a1a	0.949	10/11	3	H13a1a1a	0.000	10/11	0	0.0	896.0	0

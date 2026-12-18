@@ -1,0 +1,60 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/Ferlab-Ste-Justine/mito-post-processing/main/assets/schema_input.json",
+    "title": "Ferlab-Ste-Justine/mito-post-processing pipeline - params.input schema",
+    "description": "Schema for the file provided with params.input",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "sample": {
+                "type": ["string", "integer"],
+                "pattern": "^[A-Za-z0-9._-]+$",
+                "errorMessage": "sample must be provided, with only letters, digits, '.', '_' and '-'",
+                "meta": ["sample"]
+            },
+            "labId": {
+                "type": ["string", "integer"],
+                "pattern": "^[A-Za-z0-9._-]+$",
+                "errorMessage": "labId, if provided, can only have letters, digits, '.', '_' and '-'. It defaults to sample.",
+                "meta": ["labId"]
+            },
+            "runName": {
+                "type": ["string", "integer"],
+                "pattern": "^[A-Za-z0-9._-]+$",
+                "errorMessage": "runName must be provided, with only letters, digits, '.', '_' and '-'",
+                "meta": ["runName"]
+            },
+            "cram": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "pattern": "^\\S+\\.cram$",
+                "errorMessage": "The sample's alignments must be provided and have a '.cram' extension"
+            },
+            "crai": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "pattern": "^\\S+\\.crai$",
+                "errorMessage": "The index of the CRAM must be provided and have a '.crai' extension"
+            },
+            "vcf": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "pattern": "^\\S+\\.vcf\\.gz$",
+                "errorMessage": "The sample's DRAGEN small-variant VCF (hard-filtered, chrM included) must be provided and have a '.vcf.gz' extension"
+            },
+            "tbi": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "pattern": "^\\S+\\.vcf\\.gz\\.tbi$",
+                "errorMessage": "The index of the VCF must be provided and have a '.vcf.gz.tbi' extension"
+            }
+        },
+        "required": ["sample", "runName", "cram", "crai", "vcf", "tbi"]
+    },
+    "uniqueEntries": ["sample"]
+}

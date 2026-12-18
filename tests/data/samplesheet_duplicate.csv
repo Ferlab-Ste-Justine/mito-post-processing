@@ -1,0 +1,3 @@
+sample,labId,runName,cram,crai,vcf,tbi
+S1,NA12878_LAB,RUN01,data-test/cram/NA12878.chrM.cram,data-test/cram/NA12878.chrM.cram.crai,data-test/vcf/NA12878.hard-filtered.vcf.gz,data-test/vcf/NA12878.hard-filtered.vcf.gz.tbi
+S1,,RUN01,data-test/cram/NA12878.chrM.cram,data-test/cram/NA12878.chrM.cram.crai,data-test/vcf/NA12878.hard-filtered.vcf.gz,data-test/vcf/NA12878.hard-filtered.vcf.gz.tbi

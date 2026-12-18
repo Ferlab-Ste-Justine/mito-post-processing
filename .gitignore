@@ -1,0 +1,24 @@
+.nextflow*
+work/
+data/
+# ...but not module/subworkflow/pipeline test fixtures, which their tests read from tests/data/
+!modules/local/**/tests/data/
+!subworkflows/local/**/tests/data/
+!/tests/data/
+results/
+# scripts/run-smoke-tests.sh
+results_*/
+.DS_Store
+testing/
+testing*
+*.pyc
+null/
+data-test
+.devcontainer/
+.nf-test/
+.nf-test.log
+# The original scripts, the lab's message and the validation cases: they hold clinical data and
+# internal paths
+/README.txt
+/report.txt
+/pipeline.mito.*.py

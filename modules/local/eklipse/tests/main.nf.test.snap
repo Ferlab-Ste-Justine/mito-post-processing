@@ -1,0 +1,111 @@
+{
+    "NA12878 chrM: no deletion": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "S1",
+                        "labId": "NA12878_LAB",
+                        "runName": "RUN01"
+                    },
+                    "eKLIPse_deletions.csv:md5,0ab81dc47cee57f9cfdeadeb0776bd61"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "S1",
+                        "labId": "NA12878_LAB",
+                        "runName": "RUN01"
+                    },
+                    "eKLIPse_genes.csv:md5,8995f8608ce31a14a20181c1c1a61f2a"
+                ]
+            ],
+            [
+                "versions.yml:md5,8e6ebaa9abf72ced91c1f56acd10f131"
+            ]
+        ],
+        "timestamp": "2026-12-15T19:37:52.794223148",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "24.10.5"
+        }
+    },
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "eKLIPse_deletions.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "eKLIPse_genes.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "eKLIPse_NA12878_LAB.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,8e6ebaa9abf72ced91c1f56acd10f131"
+                ],
+                "deletions": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "eKLIPse_deletions.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "genes": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "eKLIPse_genes.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "plot": [
+                    [
+                        {
+                            "id": "S1",
+                            "labId": "NA12878_LAB",
+                            "runName": "RUN01"
+                        },
+                        "eKLIPse_NA12878_LAB.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,8e6ebaa9abf72ced91c1f56acd10f131"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T19:37:57.777597958",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "24.10.5"
+        }
+    }
+}

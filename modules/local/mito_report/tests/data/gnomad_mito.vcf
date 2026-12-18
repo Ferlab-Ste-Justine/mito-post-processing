@@ -1,0 +1,10 @@
+##fileformat=VCFv4.2
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chrM	263	rs2853515	A	G	.	PASS	AN=56420;AC_hom=55895;AC_het=11;AF_hom=0.990695;AF_het=0.000194966
+chrM	750	rs2853518	A	G	.	PASS	AN=56354;AC_hom=55419;AC_het=6;AF_hom=0.983408;AF_het=0.000106470
+chrM	3243	.	A	G	.	PASS	pon_mt_trna_prediction=likely_pathogenic;mitotip_trna_prediction=possibly_pathogenic;AN=56383;AC_hom=0;AC_het=6;AF_hom=0.00000;AF_het=0.000106415
+chrM	3243	.	A	T	.	npg	pon_mt_trna_prediction=likely_pathogenic;mitotip_trna_prediction=possibly_pathogenic;AN=56423;AC_hom=0;AC_het=0;AF_hom=0.00000;AF_het=0.00000
+chrM	8993	.	T	C	.	PASS	AN=56431;AC_hom=1;AC_het=1;AF_hom=1.77208e-05;AF_het=1.77208e-05
+chrM	8993	.	T	G	.	npg	AN=56433;AC_hom=0;AC_het=0;AF_hom=0.00000;AF_het=0.00000
+chrM	16023	rs55934780	G	A	.	npg	pon_mt_trna_prediction=pathogenic;mitotip_trna_prediction=likely_pathogenic;AN=56429;AC_hom=0;AC_het=0;AF_hom=0.00000;AF_het=0.00000
+chrM	16023	.	GTT	G	.	npg	AN=56433;AC_hom=0;AC_het=0;AF_hom=0.00000;AF_het=0.00000

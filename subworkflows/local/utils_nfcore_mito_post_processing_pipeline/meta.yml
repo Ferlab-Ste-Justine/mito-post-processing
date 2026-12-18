@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: pipeline_initialisation
+description: |
+  Subworkflow with functionality specific to the Ferlab-Ste-Justine/mito-post-processing pipeline.
+  Provides two workflows: PIPELINE_INITIALISATION (version and help, validation of the parameters,
+  samplesheet channel) and PIPELINE_COMPLETION (writes the metadata, configuration and log in
+  pipeline_info/ when the run ends).
+keywords:
+  - utility
+  - pipeline
+  - initialise
+  - completion
+  - samplesheet
+components:
+  - completionsummary
+  - utils_nextflow_pipeline
+  - utils_nfcore_pipeline
+  - utils_nfschema_plugin
+input:
+  - version:
+      type: boolean
+      description: Display version and exit
+  - validate_params:
+      type: boolean
+      description: Whether to validate parameters against the schema at runtime
+  - monochrome_logs:
+      type: boolean
+      description: Do not use coloured log outputs
+  - nextflow_cli_args:
+      type: list
+      description: List of positional nextflow CLI args
+  - outdir:
+      type: string
+      description: The output directory where the results will be saved
+  - input:
+      type: string
+      description: Path to input samplesheet
+output:
+  - samplesheet:
+      type: channel
+      description: |
+        Validated samplesheet channel
+        Structure: [ val(meta), path(cram), path(crai), path(vcf), path(tbi) ], where meta has id,
+        labId and runName
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
+authors:
+  - "@ferlab"
+maintainers:
+  - "@ferlab"

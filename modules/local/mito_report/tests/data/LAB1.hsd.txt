@@ -1,0 +1,4 @@
+SampleID	Pos	Ref	Variant	Variant-Level	Coverage-Total
+LAB1.bam	263	A	G	0.9978	890
+LAB1.bam	750	A	G	0.9983	1717
+LAB1.bam	16023	G	A	0.7217	2163

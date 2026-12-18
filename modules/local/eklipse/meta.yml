@@ -1,0 +1,68 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "eklipse"
+description: Large mitochondrial deletions from soft-clipped reads
+keywords:
+  - mitochondria
+  - deletion
+  - structural variant
+tools:
+  - "eklipse":
+      description: "Detection and quantification of mtDNA deletions from soft-clipped reads"
+      homepage: "https://github.com/dooguypapua/eKLIPse"
+      documentation: "https://github.com/dooguypapua/eKLIPse"
+      tool_dev_url: "https://github.com/dooguypapua/eKLIPse"
+      doi: "10.1038/s41436-018-0350-8"
+      licence: ["AGPL-3.0"]
+      identifier: biotools:eKLIPse
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'41168', labId:'NA12878_20250320', runName:'RUN01' ]
+    - bam:
+        type: file
+        description: chrM alignments
+        pattern: "*.bam"
+    - bai:
+        type: file
+        description: Index of the BAM
+        pattern: "*.bai"
+
+output:
+  - deletions:
+      - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "eKLIPse_deletions.csv":
+          type: file
+          description: Deletions with their breakpoints, frequency and depth
+          pattern: "eKLIPse_deletions.csv"
+  - genes:
+      - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "eKLIPse_genes.csv":
+          type: file
+          description: Deletions over each mitochondrial gene
+          pattern: "eKLIPse_genes.csv"
+  - plot:
+      - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "eKLIPse_*.png":
+          type: file
+          description: Circos plot of the deletions
+          pattern: "eKLIPse_*.png"
+  - versions:
+      - "versions.yml":
+          type: file
+          description: File containing software versions
+          pattern: "versions.yml"
+
+authors:
+  - "@ferlab"
+maintainers:
+  - "@ferlab"
